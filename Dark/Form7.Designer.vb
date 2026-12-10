@@ -739,6 +739,7 @@ Partial Class Form7
         GroupBox19.TabIndex = 37
         GroupBox19.TabStop = False
         GroupBox19.Text = "Windows 11 关闭新打印界面"
+        GroupBox19.Visible = False
         ' 
         ' Button39
         ' 
