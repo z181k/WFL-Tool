@@ -538,15 +538,8 @@ starttask:
         ElseIf cctButton = "2" And CurrentBuild >= 22621 Then
             计算机管理当前ToolStripMenuItem.Text = "计算机管理"           '查看更多内部功能 - taskmger x86
             任务管理器x86ToolStripMenuItem.Text = "旧版任务管理器 (当前)"
-        ElseIf cctButton = "3" And InstallationType <> "Client" Then
-            计算机管理当前ToolStripMenuItem.Text = "计算机管理"           '查看更多内部功能 - taskmger x86
-            服务器管理器ToolStripMenuItem.Text = "服务器管理器 (当前)"
-        End If
         If CurrentBuild >= 22621 Then
             任务管理器x86ToolStripMenuItem.Visible = True
-        End If
-        If InstallationType <> "Client" Then
-            服务器管理器ToolStripMenuItem.Visible = True
         End If
         '
         Dim LegacyHomeUI As String = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\DBT\WFL Tool", True).GetValue("LegacyHomeUI", "无")
