@@ -14,14 +14,15 @@ WFL Tool 是一款针对 Windows 系统的工具软件，可以快速打开及�
 
 ##### 目前还在支持的系统
 
-* Windows 10 x64
+* Windows 10 x64 1607 +
 * Windows 11 x64
 
 ##### 已停止支持的系统及其最后一个版本
 
-* Windows Vista、Windows 7、Windows 8、Windows 8.1：[v14.5](https://github.com/z181k/WFL-Tool/releases/tag/14.5)
-* Windows XP 及 所有 x86 系统：[v9.20](https://github.com/z181k/WFL-Tool/releases/tag/9.20)
-
+* Windows Vista、Windows 7、Windows 8、Windows 8.1:v14.5
+* Windows 1511 :17.1
+* Windows XP 及 所有 x86 系统：v9.20
+  
 ###### 不支持所有Arm架构的Windows
 
 
@@ -99,7 +100,7 @@ _该功能已在 17.0 弃用，请到使用命令行参数调用本程序以达�
 
 ##### 版权信息
 
-© 2025 董博涛. 保留所有权利。
+© 董博涛. 保留所有权利。
 
 
 
