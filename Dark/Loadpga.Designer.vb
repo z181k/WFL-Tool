@@ -59,7 +59,7 @@ Partial Class Loadpga
         Ver.Name = "Ver"
         Ver.Size = New Size(53, 28)
         Ver.TabIndex = 2
-        Ver.Text = "17.1"
+        Ver.Text = "17.3"
         Ver.Visible = False
         ' 
         ' NewUI
