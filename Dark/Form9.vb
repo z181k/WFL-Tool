@@ -20,7 +20,7 @@ Public Class Form9
         Dim Nform16UPGINFO As New Form16
         Nform16UPGINFO.Show()
         Nform16UPGINFO.TextBox1.Text = upginfo1
-        Nform16UPGINFO.Label1.Text = "当前 Build 更新日志"
+        Nform16UPGINFO.Label1.Text = "当前版本更新日志"
     End Sub
 
     Private Sub LinkLabel2_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel2.LinkClicked
