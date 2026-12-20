@@ -133,4 +133,7 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <Target Name="CopyQuickShutdownToWinUI" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildThisFileDirectory)..\WFLTool.WinUI" SkipUnchangedFiles="true" />
+  </Target>
 </Project>

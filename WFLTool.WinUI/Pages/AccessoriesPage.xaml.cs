@@ -146,7 +146,9 @@ public sealed partial class AccessoriesPage : Page, IAppPage
     private void OptionalFeatures_Click(object sender, RoutedEventArgs e) => Launcher.OpenSettings("ms-settings:optionalfeatures");
 
     private void AccessibilityFolder_Click(object sender, RoutedEventArgs e) =>
-        Launcher.Start("explorer.exe", @"%userprofile%\appdata\roaming\Microsoft\Windows\Start Menu\Programs\Accessibility");
+        Launcher.OpenFolder(Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.StartMenu),
+            "Programs", "Accessibility"));
 
     private void BackButton_Click(object sender, RoutedEventArgs e) => BackRequested?.Invoke(this, EventArgs.Empty);
 

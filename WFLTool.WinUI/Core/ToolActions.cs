@@ -36,22 +36,22 @@ public static class ToolActions
 
             // ---------------------------------------------------------- 系统位置
             case "thispc":
-                Launcher.OpenShellFolder("20D04FE0-3AEA-1069-A2D8-08002B30309D");
+                Launcher.OpenShellFolder("{20D04FE0-3AEA-1069-A2D8-08002B30309D}");
                 break;
             case "network":
-                Launcher.OpenShellFolder("F02C1A0D-BE21-4350-88B0-7367FC96EF3C");
+                Launcher.OpenShellFolder("{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}");
                 break;
             case "controlpanel":
                 Launcher.Start("control.exe");
                 break;
             case "recyclebin":
-                Launcher.OpenShellFolder("645FF040-5081-101B-9F08-00AA002F954E");
+                Launcher.OpenShellFolder("{645FF040-5081-101B-9F08-00AA002F954E}");
                 break;
             case "all-tasks":
-                Launcher.OpenShellFolder("ED7BA470-8E54-465E-825C-99712043E01C");
+                Launcher.OpenShellFolder("{ED7BA470-8E54-465E-825C-99712043E01C}");
                 break;
             case "system-properties":
-                Launcher.OpenShellFolder("BB06C0E4-D293-4F75-8A90-CB05B6477EEE");
+                Launcher.OpenShellFolder("{BB06C0E4-D293-4F75-8A90-CB05B6477EEE}");
                 break;
             case "system-tasks":
                 Launcher.OpenSettings("ms-settings:");
@@ -207,7 +207,7 @@ public static class ToolActions
                 Launcher.Start("ms-clock:1");
                 break;
             case "all-apps":
-                Launcher.OpenShellFolder("4234D49B-0245-4DF3-B780-3893943456E1");
+                Launcher.OpenShellFolder("{4234D49B-0245-4DF3-B780-3893943456E1}");
                 break;
             case "windows-update":
                 Launcher.OpenSettings("ms-settings:windowsupdate");
@@ -219,8 +219,9 @@ public static class ToolActions
                 Launcher.OpenWindowsFeatures();
                 break;
             case "accessibility-folder":
-                Launcher.Start("explorer.exe",
-                    @"%userprofile%\appdata\roaming\Microsoft\Windows\Start Menu\Programs\Accessibility");
+                Launcher.OpenFolder(Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.StartMenu),
+                    "Programs", "Accessibility"));
                 break;
             case "conhost":
                 Launcher.Start("conhost.exe");
@@ -264,7 +265,7 @@ public static class ToolActions
                 break;
             case "startup-add":
                 await DialogService.ShowInfoAsync("添加开机启动项目", "将文件或快捷方式拖入打开的文件夹即可。");
-                Launcher.Start("explorer.exe", @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp");
+                Launcher.OpenFolder(@"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp");
                 break;
             case "startup-open":
                 if (SystemInfo.CurrentBuild >= 22621)

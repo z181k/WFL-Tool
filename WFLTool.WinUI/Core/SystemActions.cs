@@ -148,9 +148,11 @@ public static class SystemActions
                 break;
             case "win11-menu-win32":
                 Launcher.SetHkcuDefault(@"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32", "");
+                Launcher.SetHkcuDefault(@"Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32", "");
                 break;
             case "win11-menu-xaml":
                 Launcher.DeleteHkcuKey(@"Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}");
+                Launcher.DeleteHkcuKey(@"Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}");
                 break;
             case "restore-photo-viewer":
                 await RestorePhotoViewerAsync();
@@ -161,7 +163,7 @@ public static class SystemActions
 
             // ---------------------------------------------------------- 控制面板隐藏项
             case "old-personalize":
-                Launcher.OpenShellFolder("ED834ED6-4B5A-4bfe-8F11-A626DCB6A921");
+                Launcher.OpenShellFolder("{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}");
                 break;
             case "old-colors":
                 Launcher.Start("explorer.exe", @"shell:::{ED834ED6-4B5A-4bfe-8F11-A626DCB6A921}\pageColorization");

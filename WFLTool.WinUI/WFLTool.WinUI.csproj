@@ -47,7 +47,6 @@
     <Content Include="Assets\background2.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Assets\Eula.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Assets\TransparencyTutorial.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <Content Include="QuickShutdown.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="vcruntime140.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- 本应用不使用 Windows ML / AI，发布时去掉这些不属于运行时的可选组件。 -->
@@ -65,6 +64,32 @@
       <UnusedWindowsMlPublishFile Include="$(PublishDir)Microsoft.Windows.AI.*.dll" />
     </ItemGroup>
     <Delete Files="@(UnusedWindowsMlPublishFile)" />
+  </Target>
+
+  <!-- QuickShutdown.exe 由 CPPquickshutdown 项目生成并复制到本项目目录；未生成时跳过。 -->
+  <Target Name="CopyQuickShutdown" AfterTargets="Build" Condition="Exists('$(MSBuildThisFileDirectory)QuickShutdown.exe')">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)QuickShutdown.exe" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyQuickShutdownPublish" AfterTargets="Publish" Condition="Exists('$(MSBuildThisFileDirectory)QuickShutdown.exe')">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)QuickShutdown.exe" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- 将 EWV2viewer 的生成输出放到 WFLTool.exe 同目录的 EWV2viewer 文件夹。 -->
+  <Target Name="CopyEWV2viewer" AfterTargets="Build" Condition="Exists('$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe')">
+    <ItemGroup>
+      <EWV2viewerFiles Include="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\**\*"
+                        Exclude="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe.WebView2\**" />
+    </ItemGroup>
+    <Copy SourceFiles="@(EWV2viewerFiles)" DestinationFiles="@(EWV2viewerFiles->'$(OutDir)EWV2viewer\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyEWV2viewerPublish" AfterTargets="Publish" Condition="Exists('$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe')">
+    <ItemGroup>
+      <EWV2viewerPublishFiles Include="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\**\*"
+                               Exclude="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe.WebView2\**" />
+    </ItemGroup>
+    <Copy SourceFiles="@(EWV2viewerPublishFiles)" DestinationFiles="@(EWV2viewerPublishFiles->'$(PublishDir)EWV2viewer\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
 
 </Project>

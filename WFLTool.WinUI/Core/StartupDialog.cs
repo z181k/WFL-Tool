@@ -19,7 +19,7 @@ public static class StartupDialog
         if (result == ContentDialogResult.Primary)
         {
             await DialogService.ShowInfoAsync("添加开机启动项目", "将文件或快捷方式拖入打开的文件夹即可。");
-            Launcher.Start("explorer.exe", @"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp");
+            Launcher.OpenFolder(@"C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp");
         }
         else if (result == ContentDialogResult.Secondary)
         {

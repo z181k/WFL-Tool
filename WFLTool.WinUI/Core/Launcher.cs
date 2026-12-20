@@ -212,6 +212,13 @@ public static class Launcher
     public static void OpenShellFolder(string guid)
         => Start("explorer.exe", $"shell:::{guid}");
 
+    /// <summary>在资源管理器中打开指定文件夹（自动展开环境变量并处理路径中的空格）。</summary>
+    public static void OpenFolder(string path)
+    {
+        var expanded = Environment.ExpandEnvironmentVariables(path);
+        Start("explorer.exe", $"\"{expanded}\"");
+    }
+
     public static void OpenWindowsFeatures() => Start("OptionalFeatures.exe");
 
     // ---------------------------------------------------------------- Win32
