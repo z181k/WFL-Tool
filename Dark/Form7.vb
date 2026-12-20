@@ -21,6 +21,7 @@ Public Class Form7
 
     Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click
         Shell("reg.exe add HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32 /f /ve", AppWinStyle.Hide, True, -1)
+        Shell("reg.exe add HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}\InprocServer32 /f /ve", AppWinStyle.Hide, True, -1)
     End Sub
 
     Private Sub Button19_Click(sender As Object, e As EventArgs) Handles Button19.Click
@@ -114,6 +115,7 @@ Public Class Form7
 
     Private Sub Button25_Click(sender As Object, e As EventArgs) Handles Button25.Click
         Shell("reg.exe delete ""HKCU\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}"" /f", AppWinStyle.Hide, True, -1)
+        Shell("reg.exe delete ""HKCU\Software\Classes\CLSID\{51668040-5e31-4023-bbe3-149163bd80f1}"" /f", AppWinStyle.Hide, True, -1)
     End Sub
 
 
