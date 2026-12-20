@@ -15,7 +15,7 @@ Public Class Form9
 
 
     Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
-        Dim upginfo1 As String = "版本 9632.10:" & vbCrLf & vbCrLf & "-新增：" & vbCrLf & "1.从该版本开始不再支持 Windows 10 1511" & vbCrLf & "2.应用协议更新" & vbCrLf & vbCrLf & "-修复：" & vbCrLf & "1.系统修改中 Win11 关闭新版打印界面由于存在问题暂时屏蔽" & vbCrLf & "2.内嵌.NET 框架更新到 10.0.402 (26/10 安全及功能更新)"
+        Dim upginfo1 As String = "版本 9632.17:" & vbCrLf & vbCrLf & "-修复：" & vbCrLf & "1.解决在被推送了自定义上下文菜单功能的win11中恢复资源管理器为win10右键菜单功能失效问题" & vbCrLf & "2.内嵌.NET 框架更新到 10.0.404 (26/11 安全更新)"
         Dim upginfoNext As String = "" & vbCrLf & vbCrLf & vbCrLf & ""     '此处是多个日志分割用
         Dim Nform16UPGINFO As New Form16
         Nform16UPGINFO.Show()
