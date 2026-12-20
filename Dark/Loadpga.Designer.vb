@@ -48,7 +48,7 @@ Partial Class Loadpga
         Build.Name = "Build"
         Build.Size = New Size(89, 28)
         Build.TabIndex = 1
-        Build.Text = "9632.10"
+        Build.Text = "9632.17"
         Build.Visible = False
         ' 
         ' Ver
@@ -59,7 +59,7 @@ Partial Class Loadpga
         Ver.Name = "Ver"
         Ver.Size = New Size(53, 28)
         Ver.TabIndex = 2
-        Ver.Text = "17.3"
+        Ver.Text = "17.4"
         Ver.Visible = False
         ' 
         ' NewUI
