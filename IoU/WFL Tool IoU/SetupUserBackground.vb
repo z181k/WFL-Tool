@@ -75,7 +75,7 @@ Public Class SetupUserBackground
                        End Sub)
         setupUserI.PB1.Value = 70
         Await Task.Run(Sub()
-                           Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v DisplayVersion /T REG_SZ /d 17.5.9824.2 /f", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v DisplayVersion /T REG_SZ /d 17.6.9824.2 /f", AppWinStyle.Hide, True, -1)
                            Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v HelpLink /T REG_SZ /d ""https://kdocs.cn/l/sqxx3d4vumUT"" /f", AppWinStyle.Hide, True, -1)
                            Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v UninstallString /T REG_SZ /d ""%localappdata%\WFL Tool WinUI\Uninstall.exe"" /f", AppWinStyle.Hide, True, -1)
                        End Sub)
