@@ -2,11 +2,11 @@
 # 该方案目前已经封存，不得再开发
 
 用 **WinUI 3 / Windows App SDK 2.4.0** 重写的 WFL Tool 界面，覆盖原 `Dark` 项目中的全部窗体。
-版本：**17.5 · Build 9824.1**
+版本：**17.5 · Build 9824.2**
 
 ## 环境要求
 
-- Windows 10 1809+ / Windows 11 x64
+- WinUI 版本要求 Windows 11 x64
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - Windows App Runtime **2.x**（2.4.0 或更高，2.6.4 已实测兼容）
 - WebView2 Runtime（“检查更新 / 开源地址 / 帮助”等内嵌网页需要）
@@ -23,7 +23,7 @@ dotnet build -c Debug
 生成目录：
 
 ```
-bin\Debug\net10.0-windows10.0.19041.0\win-x64\WFLTool.exe
+bin\Debug\net10.0-windows10.0.22621.0\win-x64\WFLTool.exe
 
 ```
 

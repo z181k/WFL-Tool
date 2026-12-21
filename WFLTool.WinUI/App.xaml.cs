@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml;
 using WFLTool.Core;
 using WFLTool.Windows;
@@ -17,6 +18,15 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        if (SystemInfo.CurrentBuild < SystemInfo.MinSupportedBuild)
+        {
+            MessageBoxW(IntPtr.Zero,
+                "WFL Tool WinUI 版本 仅支持 Windows 11 x64 架构 Windows 系统，请升级你的操作系统或者使用其他版本。",
+                "WFL Tool", 0x00000010);
+            Exit();
+            return;
+        }
+
         StartupOptions = StartupOptions.Parse(Environment.GetCommandLineArgs().Skip(1).ToArray());
 
         // 旧版 Loadpga 会确保 OPEN 值存在（用于安装程序识别）。
@@ -67,4 +77,7 @@ public partial class App : Application
         window.Activate();
         window.ApplyStartup();
     }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int MessageBoxW(IntPtr hWnd, string text, string caption, uint type);
 }

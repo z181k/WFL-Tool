@@ -47,7 +47,6 @@
                                               VerticalAlignment="Center" />
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                                         <TextBlock Text="{x:Bind Title}" Style="{StaticResource CardTitleTextStyle}" />
-                                        <TextBlock Text="{x:Bind Description}" Style="{StaticResource CardSubtitleTextStyle}" />
                                     </StackPanel>
                                 </Grid>
                             </Button>

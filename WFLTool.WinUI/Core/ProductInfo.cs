@@ -6,7 +6,7 @@ namespace WFLTool.Core;
 public static class ProductInfo
 {
     public const string Version = "17.5";
-    public const string Build = "9824.1";
+    public const string Build = "9824.2";
 #if STORE_BUILD
     public static string Beta => "StoreSF";
 #else

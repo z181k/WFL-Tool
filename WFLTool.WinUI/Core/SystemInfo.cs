@@ -7,6 +7,8 @@ public static class SystemInfo
 {
     private const string CvKey = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion";
 
+    public const int MinSupportedBuild = 21380;
+
     public static string SystemRoot { get; } = ReadCv("SystemRoot", Environment.GetFolderPath(Environment.SpecialFolder.Windows));
 
     public static int CurrentBuild { get; } = ParseInt(ReadCv("CurrentBuild"));

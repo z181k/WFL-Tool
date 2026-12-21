@@ -78,7 +78,7 @@ public sealed partial class AboutPage : Page, IAppPage
                 await DialogService.ShowAsync("系统要求",
                     "本应用只提供 x64 版本。对最新版本提供支持。\n\n" +
                     "由于从 Windows 11 开始，Microsoft 不再提供 x86 版本的 Windows，所以 x86 版本从 2025/10/17 起停止支持。不提供 arm 架构版本。\n\n" +
-                    "最低支持 Windows 10 v1809，系统架构必须为 x64。暗色模式需要 Windows 10 v2004 及更高版本的系统。\n\n" +
+                    "WinUI 版本要求 Windows 11，系统架构必须为 x64。\n\n" +
                     "WinUI 3 版本需要 Windows App Runtime 2.x。", "确定");
                 break;
             case "contact":
@@ -110,6 +110,6 @@ public sealed partial class AboutPage : Page, IAppPage
     public void SetBackVisible(bool visible) => BackButton.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
 
     private const string Changelog =
-        "Build 9824.1\n\n" +
+        "Build 9824.2\n\n" +
         "使用 WinUI 3 重构界面。";
 }
