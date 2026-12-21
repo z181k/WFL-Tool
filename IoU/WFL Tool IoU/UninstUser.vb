@@ -12,7 +12,7 @@ Public Class UninstUser
         setupUserI.Location = StartPoint
         setupUserI.Show()
         Me.Hide()
-        setupUserI.Text = "WFL Tool (x64) 卸载程序"
+        setupUserI.Text = "WFL Tool (WinUI) 卸载程序"
         setupUserI.Label4.Text = "卸载程序"
         setupUserI.Label1.Text = "正在卸载"
         setupUserI.PB1.Value = 0
@@ -45,31 +45,31 @@ Public Class UninstUser
         setupUserI.PB1.Value = 20
         '-------------分割线--------------
         Await Task.Run(Sub()
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool\WFL Tool.exe""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool\EWV2viewer\*.*"" /q", AppWinStyle.Hide, False, -1)
+                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\WFL Tool.exe""", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\EWV2viewer\*.*"" /q", AppWinStyle.Hide, False, -1)
                            Shell("reg.exe add ""HKEY_CURRENT_USER\Software\DBT\WFL Tool"" /v WinAppSdkUi /T REG_SZ /d 0 /f", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool\MessageBox.exe""", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\MessageBox.exe""", AppWinStyle.Hide, True, -1)
                        End Sub)
         setupUserI.PB1.Value = 40
         Await Task.Run(Sub()
-                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool\EWV2viewer\deverrcodehlp_files"" /s /q", AppWinStyle.Hide, False, -1)
-                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool\EWV2viewer\5THcelebrate_files"" /s /q", AppWinStyle.Hide, False, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool\Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool\Microsoft.WindowsAppRuntime.Bootstrap.dll""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool\resources.pri""", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool WinUI\EWV2viewer\deverrcodehlp_files"" /s /q", AppWinStyle.Hide, False, -1)
+                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool WinUI\EWV2viewer\5THcelebrate_files"" /s /q", AppWinStyle.Hide, False, -1)
+                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll""", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\Microsoft.WindowsAppRuntime.Bootstrap.dll""", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\resources.pri""", AppWinStyle.Hide, True, -1)
                        End Sub)
         setupUserI.PB1.Value = 60
         Await Task.Run(Sub()
                            Shell("cmd.EXE /c del ""%userprofile%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\WFL Tool.lnk""", AppWinStyle.Hide, True, -1)
                            Dim dpfu As String = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders", True).GetValue("Desktop", "%homedrive%%homepath%\desktop")
                            Shell("cmd.EXE /c del """ + dpfu + "\WFL Tool.lnk""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool\EWV2viewer\runtimes"" /s /q", AppWinStyle.Hide, False, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool\DBTModernSetupUI-Modify.exe""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool\WFLToolDark.exe""", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool WinUI\EWV2viewer\runtimes"" /s /q", AppWinStyle.Hide, False, -1)
+                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\DBTModernSetupUI-Modify.exe""", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\WFLToolDark.exe""", AppWinStyle.Hide, True, -1)
                        End Sub)
         setupUserI.PB1.Value = 80
         Await Task.Run(Sub()
-                           Shell("cmd.exe /c reg.exe delete ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLtool"" /f", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.exe /c reg.exe delete ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /f", AppWinStyle.Hide, True, -1)
                            If CheckBox1.Checked = True Then
                                Shell("reg.exe delete ""HKEY_CURRENT_USER\Software\DBT\WFL Tool"" /f", AppWinStyle.Hide, True, -1)
                                Shell("reg.exe add ""HKEY_CURRENT_USER\Software\DBT\WFL Tool"" /v Uninst /T REG_SZ /d True /f", AppWinStyle.Hide, True, -1)

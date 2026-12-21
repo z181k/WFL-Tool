@@ -38,7 +38,7 @@ jump:
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Dim setupU As New SetupUser
+        Dim setupU As New SetupUserBackground
         Dim StartPoint As New System.Drawing.Point
         StartPoint.X = Me.Location.X
         StartPoint.Y = Me.Location.Y

@@ -45,7 +45,7 @@ Partial Class SetupUserBackground
         Me.Name = "SetupUserBackground"
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.Manual
-        Me.Text = "WFL Tool (x64) 自动部署程序"
+        Me.Text = "WFL Tool (WinUI) 自动部署程序"
         Me.TransparencyKey = System.Drawing.SystemColors.Control
         Me.ResumeLayout(False)
 

@@ -185,7 +185,7 @@ Partial Class SetupEnableFeatureUpdate
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "SetupEnableFeatureUpdate"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "WFL Tool (x64) 功能启用更新程序"
+        Me.Text = "WFL Tool (WinUI) 功能启用更新程序"
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

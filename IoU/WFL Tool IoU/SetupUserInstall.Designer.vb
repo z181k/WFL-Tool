@@ -136,7 +136,7 @@ Partial Class SetupUserInstall
         Me.MaximizeBox = False
         Me.Name = "SetupUserInstall"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.Manual
-        Me.Text = "WFL Tool (x64) 安装/卸载程序"
+        Me.Text = "WFL Tool (WinUI) 安装/卸载程序"
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

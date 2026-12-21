@@ -147,7 +147,7 @@ Partial Class UninstUser
         Me.Name = "UninstUser"
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "卸载 WFL Tool (x64)"
+        Me.Text = "卸载 WFL Tool (WinUI)"
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

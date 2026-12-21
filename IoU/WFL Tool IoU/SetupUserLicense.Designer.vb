@@ -171,7 +171,7 @@ Partial Class SetupUserLicense
         Me.Name = "SetupUserLicense"
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "WFL Tool (x64) 安装程序"
+        Me.Text = "WFL Tool (WinUI) 安装程序"
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()

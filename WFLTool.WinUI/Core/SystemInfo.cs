@@ -54,7 +54,7 @@ public static class SystemInfo
             try
             {
                 using var key = Registry.CurrentUser.OpenSubKey(
-                    @"Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLtool", false);
+                    @"Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI", false);
                 return key?.GetValue("InstallLocation") as string ?? AppContext.BaseDirectory;
             }
             catch

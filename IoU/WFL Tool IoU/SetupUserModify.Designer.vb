@@ -29,7 +29,6 @@ Partial Class SetupUserModify
         Me.Label7 = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Button2 = New System.Windows.Forms.Button()
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -40,7 +39,7 @@ Partial Class SetupUserModify
         Me.CheckBox1.AutoSize = True
         Me.CheckBox1.Enabled = False
         Me.CheckBox1.Font = New System.Drawing.Font("微软雅黑", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(134, Byte))
-        Me.CheckBox1.Location = New System.Drawing.Point(325, 168)
+        Me.CheckBox1.Location = New System.Drawing.Point(329, 204)
         Me.CheckBox1.Margin = New System.Windows.Forms.Padding(6, 5, 6, 5)
         Me.CheckBox1.Name = "CheckBox1"
         Me.CheckBox1.Size = New System.Drawing.Size(479, 88)
@@ -105,19 +104,6 @@ Partial Class SetupUserModify
         Me.PictureBox2.TabIndex = 61
         Me.PictureBox2.TabStop = False
         '
-        'CheckBox2
-        '
-        Me.CheckBox2.AutoSize = True
-        Me.CheckBox2.Enabled = False
-        Me.CheckBox2.Font = New System.Drawing.Font("微软雅黑", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(134, Byte))
-        Me.CheckBox2.Location = New System.Drawing.Point(325, 270)
-        Me.CheckBox2.Margin = New System.Windows.Forms.Padding(6, 5, 6, 5)
-        Me.CheckBox2.Name = "CheckBox2"
-        Me.CheckBox2.Size = New System.Drawing.Size(472, 88)
-        Me.CheckBox2.TabIndex = 70
-        Me.CheckBox2.Text = "停用 WinAppSdk 组件提供的消息框" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(停用此功能可以为老设备提供更快的运行速度)" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(停用后会影响应用内暗色模式显示效果)"
-        Me.CheckBox2.UseVisualStyleBackColor = True
-        '
         'Button1
         '
         Me.Button1.DialogResult = System.Windows.Forms.DialogResult.Cancel
@@ -149,7 +135,6 @@ Partial Class SetupUserModify
         Me.ClientSize = New System.Drawing.Size(862, 490)
         Me.Controls.Add(Me.Button2)
         Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.CheckBox2)
         Me.Controls.Add(Me.CheckBox1)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.Label4)
@@ -161,7 +146,7 @@ Partial Class SetupUserModify
         Me.Name = "SetupUserModify"
         Me.ShowIcon = False
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "更改 WFL Tool (x64) 的安装"
+        Me.Text = "更改 WFL Tool (WinUI) 的安装"
         CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
         Me.PerformLayout()
@@ -173,7 +158,6 @@ Partial Class SetupUserModify
     Friend WithEvents Label7 As Label
     Friend WithEvents Label8 As Label
     Friend WithEvents PictureBox2 As PictureBox
-    Friend WithEvents CheckBox2 As CheckBox
     Friend WithEvents Button1 As Button
     Friend WithEvents Button2 As Button
 End Class
