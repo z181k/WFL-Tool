@@ -16,6 +16,7 @@ Public Class UninstUser
         setupUserI.Label4.Text = "卸载程序"
         setupUserI.Label1.Text = "正在卸载"
         setupUserI.PB1.Value = 0
+        Dim deleteUserData As Boolean = CheckBox1.Checked
         Await Task.Run(Sub()
                            '下面是终止正在运行的wfltool相关代码
                            Dim TargetName As String = "WFL Tool" '存储进程名为文本型，注：进程名不加扩展名
@@ -41,41 +42,31 @@ Public Class UninstUser
                            ElseIf TargetKill2.Length = 1 Then '判断进程名的数量，如果只有一个，就不用For循环
                                TargetKill2(0).Kill()
                            End If
+                           '下面是终止正在运行的winui版本相关代码
+                           Dim TargetKill3() As Process = Process.GetProcessesByName("WFLTool")
+                           For Each p3 As Process In TargetKill3
+                               p3.Kill()
+                           Next
                        End Sub)
         setupUserI.PB1.Value = 20
         '-------------分割线--------------
         Await Task.Run(Sub()
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\WFL Tool.exe""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\EWV2viewer\*.*"" /q", AppWinStyle.Hide, False, -1)
-                           Shell("reg.exe add ""HKEY_CURRENT_USER\Software\DBT\WFL Tool"" /v WinAppSdkUi /T REG_SZ /d 0 /f", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\MessageBox.exe""", AppWinStyle.Hide, True, -1)
-                       End Sub)
-        setupUserI.PB1.Value = 40
-        Await Task.Run(Sub()
-                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool WinUI\EWV2viewer\deverrcodehlp_files"" /s /q", AppWinStyle.Hide, False, -1)
-                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool WinUI\EWV2viewer\5THcelebrate_files"" /s /q", AppWinStyle.Hide, False, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\Microsoft.WindowsAppRuntime.Bootstrap.dll""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\resources.pri""", AppWinStyle.Hide, True, -1)
-                       End Sub)
-        setupUserI.PB1.Value = 60
-        Await Task.Run(Sub()
                            Shell("cmd.EXE /c del ""%userprofile%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\WFL Tool.lnk""", AppWinStyle.Hide, True, -1)
                            Dim dpfu As String = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders", True).GetValue("Desktop", "%homedrive%%homepath%\desktop")
                            Shell("cmd.EXE /c del """ + dpfu + "\WFL Tool.lnk""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool WinUI\EWV2viewer\runtimes"" /s /q", AppWinStyle.Hide, False, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\DBTModernSetupUI-Modify.exe""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\WFLToolDark.exe""", AppWinStyle.Hide, True, -1)
                        End Sub)
-        setupUserI.PB1.Value = 80
+        setupUserI.PB1.Value = 60
         Await Task.Run(Sub()
                            Shell("cmd.exe /c reg.exe delete ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /f", AppWinStyle.Hide, True, -1)
-                           If CheckBox1.Checked = True Then
+                           If deleteUserData Then
                                Shell("reg.exe delete ""HKEY_CURRENT_USER\Software\DBT\WFL Tool"" /f", AppWinStyle.Hide, True, -1)
                                Shell("reg.exe add ""HKEY_CURRENT_USER\Software\DBT\WFL Tool"" /v Uninst /T REG_SZ /d True /f", AppWinStyle.Hide, True, -1)
                            End If
+                           If Not deleteUserData Then
+                               DeleteInstalledFiles(IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WFL Tool WinUI"))
+                           End If
                        End Sub)
-        setupUserI.PB1.Value = 100
+        setupUserI.PB1.Value = 80
         NewUninstUserFinish.Show()
         setupUserI.Label1.Text = "卸载完成"
         setupUserI.Button1.Text = "关闭"
@@ -94,5 +85,39 @@ Public Class UninstUser
         If ScreenHeight < 1080 Then
             Label7.Location = Label7.Location - New Size(3, 0)
         End If
+    End Sub
+
+    Private Sub DeleteInstalledFiles(installDir As String)
+        Try
+            Dim manifestPath As String = IO.Path.Combine(installDir, "install_manifest.ini")
+            If Not IO.File.Exists(manifestPath) Then Return
+            Dim runningExe As String = IO.Path.GetFullPath(Application.ExecutablePath)
+            Dim dirs As New System.Collections.Generic.List(Of String)()
+            For Each line As String In IO.File.ReadAllLines(manifestPath)
+                If line.Length < 3 Then Continue For
+                Dim kind As String = line.Substring(0, 1)
+                Dim rel As String = line.Substring(2)
+                Dim full As String = IO.Path.GetFullPath(IO.Path.Combine(installDir, rel))
+                If kind = "F" Then
+                    If String.Equals(full, runningExe, StringComparison.OrdinalIgnoreCase) Then Continue For
+                    Try
+                        If IO.File.Exists(full) Then IO.File.Delete(full)
+                    Catch
+                    End Try
+                ElseIf kind = "D" Then
+                    dirs.Add(full)
+                End If
+            Next
+            dirs.Sort(Function(a, b) b.Length.CompareTo(a.Length))
+            For Each d As String In dirs
+                Try
+                    If IO.Directory.Exists(d) AndAlso IO.Directory.GetFileSystemEntries(d).Length = 0 Then
+                        IO.Directory.Delete(d)
+                    End If
+                Catch
+                End Try
+            Next
+        Catch
+        End Try
     End Sub
 End Class

@@ -13,7 +13,6 @@ Public Class SetupUserBackground
         setupUserI.Label1.Text = "正在安装"
         setupUserI.PB1.Value = 0
         Await Task.Run(Sub()
-                           Shell("cmd.EXE /c md ""%localappdata%\WFL Tool WinUI""", AppWinStyle.Hide, True, -1)
                            '下面是终止正在运行的wfltool相关代码
                            Dim TargetName As String = "WFL Tool" '存储进程名为文本型，注：进程名不加扩展名
                            Dim TargetKill() As Process = Process.GetProcessesByName(TargetName) '从进程名获取进程
@@ -38,40 +37,32 @@ Public Class SetupUserBackground
                            ElseIf TargetKill2.Length = 1 Then '判断进程名的数量，如果只有一个，就不用For循环
                                TargetKill2(0).Kill()
                            End If
+                           '下面是终止正在运行的winui版本相关代码
+                           Dim TargetKill3() As Process = Process.GetProcessesByName("WFLTool")
+                           For Each p3 As Process In TargetKill3
+                               p3.Kill()
+                           Next
                        End Sub)
         '-------------分割线--------------
-        setupUserI.PB1.Value = 10
-        Await Task.Run(Sub()
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\WFL Tool.exe""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c Xcopy.EXE EWV2viewer ""%localappdata%\WFL Tool WinUI\EWV2viewer\"" /Y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c md ""%localappdata%\WFL Tool WinUI\EWV2viewer\runtimes\win-x64\native""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c copy 3RDparty\wv2l.bin ""%localappdata%\WFL Tool WinUI\EWV2viewer\runtimes\win-x64\native\WebView2Loader.dll"" /y", AppWinStyle.Hide, True, -1)
-                       End Sub)
-        setupUserI.PB1.Value = 20
-        Await Task.Run(Sub()
-                           Shell("cmd.EXE /c copy uiu.bin ""%localappdata%\WFL Tool WinUI\uninstall.exe"" /y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c Xcopy.EXE 3RDparty\deverrcodehlp_files ""%localappdata%\WFL Tool WinUI\EWV2viewer\deverrcodehlp_files\"" /E /C /Y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c copy 3RDparty\dech.bin ""%localappdata%\WFL Tool WinUI\EWV2viewer\deverrcodehlp.html"" /y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c Xcopy.EXE HtmlPages\5THcelebrate_files ""%localappdata%\WFL Tool WinUI\EWV2viewer\5THcelebrate_files\"" /E /C /Y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c copy HtmlPages\5thc.bin ""%localappdata%\WFL Tool WinUI\EWV2viewer\5THcelebrate.html"" /y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c copy 3RDparty\pri.bin ""%localappdata%\WFL Tool WinUI\resources.pri"" /y", AppWinStyle.Hide, True, -1)
-                       End Sub)
-        setupUserI.PB1.Value = 30
-        Await Task.Run(Sub()
-                           Shell("cmd.EXE /c copy mu.bin ""%localappdata%\WFL Tool WinUI\DBTModernSetupUI-Modify.exe"" /y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c copy 3RDparty\arb.bin ""%localappdata%\WFL Tool WinUI\Microsoft.WindowsAppRuntime.Bootstrap.dll"" /y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c copy 3RDparty\amb.bin ""%localappdata%\WFL Tool WinUI\Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll"" /y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c copy 3RDparty\mbp.bin ""%localappdata%\WFL Tool WinUI\MessageBox.exe"" /y", AppWinStyle.Hide, True, -1)
-                       End Sub)
-        setupUserI.PB1.Value = 40
-        Await Task.Run(Sub()
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\EWV2viewer\iwpt.html""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c rd ""%localappdata%\WFL Tool WinUI\EWV2viewer\iwpt_files"" /s /q", AppWinStyle.Hide, False, -1)
-                           Shell("cmd.EXE /c copy DotNet10Pga\npga.bin ""%localappdata%\WFL Tool WinUI\WFLToolDark.exe"" /y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\WFL Tool Dark.dll""", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c del ""%localappdata%\WFL Tool WinUI\WFL Tool Dark.runtimeconfig.json""", AppWinStyle.Hide, True, -1)
-                       End Sub)
         setupUserI.PB1.Value = 50
+        Await Task.Run(Sub()
+                           Dim SourceDir As String = IO.Path.Combine(My.Application.Info.DirectoryPath, "WFL Tool WinUI")
+                           Shell("cmd.EXE /c Xcopy.EXE """ & SourceDir & """ ""%localappdata%\WFL Tool WinUI"" /E /I /Y /H /K", AppWinStyle.Hide, True, -1)
+                           Try
+                               If IO.Directory.Exists(SourceDir) Then
+                                   Dim DestDir As String = IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WFL Tool WinUI")
+                                   Using writer As New IO.StreamWriter(IO.Path.Combine(DestDir, "install_manifest.ini"), False, System.Text.Encoding.UTF8)
+                                       For Each d As String In IO.Directory.GetDirectories(SourceDir, "*", IO.SearchOption.AllDirectories)
+                                           writer.WriteLine("D|" & d.Substring(SourceDir.Length).TrimStart(IO.Path.DirectorySeparatorChar))
+                                       Next
+                                       For Each f As String In IO.Directory.GetFiles(SourceDir, "*", IO.SearchOption.AllDirectories)
+                                           writer.WriteLine("F|" & f.Substring(SourceDir.Length).TrimStart(IO.Path.DirectorySeparatorChar))
+                                       Next
+                                   End Using
+                               End If
+                           Catch
+                           End Try
+                       End Sub)
         Await Task.Run(Sub()
                            Shell("reg.exe add ""HKEY_CURRENT_USER\Software\DBT\WebPageViewer"" /v Show /T REG_SZ /d True /f", AppWinStyle.Hide, True, -1)
                        End Sub)
@@ -79,7 +70,7 @@ Public Class SetupUserBackground
         Await Task.Run(Sub()
                            Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v EWV2viewerInsatll /T REG_SZ /d True /f", AppWinStyle.Hide, True, -1)
                            Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v PaintDesktopVersion /T REG_DWORD /d 1 /f", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v DisplayIcon /T REG_SZ /d ""%localappdata%\WFL Tool WinUI\WFLToolDark.exe"" /f", AppWinStyle.Hide, True, -1)
+                           Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v DisplayIcon /T REG_SZ /d ""%localappdata%\WFL Tool WinUI\WFLTool.exe"" /f", AppWinStyle.Hide, True, -1)
                            Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v DisplayName /T REG_SZ /d ""WFL Tool (WinUI)"" /f", AppWinStyle.Hide, True, -1)
                        End Sub)
         setupUserI.PB1.Value = 70
@@ -99,10 +90,10 @@ Public Class SetupUserBackground
         Await Task.Run(Sub()
                            Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v Publisher /T REG_SZ /d ""(c) 2021-2026 董博涛"" /f", AppWinStyle.Hide, True, -1)
                            Shell("cmd.exe /c reg.exe add ""HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\WFLToolWinUI"" /v InstallLocation /T REG_SZ /d ""%localappdata%\WFL Tool WinUI"" /f", AppWinStyle.Hide, True, -1)
-                           Dim dpf As String = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders", True).GetValue("Desktop", "%homedrive%%homepath%\desktop")
-                           '配置.net10应用图标
-                           Shell("cmd.EXE /c copy DotNet10Pga\nudl.bin """ + dpf + "\WFL Tool.lnk"" /y", AppWinStyle.Hide, True, -1)
-                           Shell("cmd.EXE /c copy DotNet10Pga\nudl.bin ""%userprofile%\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\WFL Tool.lnk"" /y", AppWinStyle.Hide, True, -1)
+                           CreateShortcut(IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "WFL Tool.lnk"),
+                                          IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WFL Tool WinUI", "WFLTool.exe"))
+                           CreateShortcut(IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "WFL Tool.lnk"),
+                                          IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WFL Tool WinUI", "WFLTool.exe"))
                        End Sub)
         setupUserI.PB1.Value = 100
         setupUserI.Label1.Text = "安装完成"
@@ -123,5 +114,17 @@ Public Class SetupUserBackground
 
     Private Sub SetupUserBackground_Paint(sender As Object, e As PaintEventArgs) Handles Me.Paint
         Me.Visible = False
+    End Sub
+
+    Private Sub CreateShortcut(linkPath As String, targetPath As String)
+        Try
+            Dim shell As Object = CreateObject("WScript.Shell")
+            Dim shortcut As Object = shell.CreateShortcut(linkPath)
+            shortcut.TargetPath = targetPath
+            shortcut.WorkingDirectory = IO.Path.GetDirectoryName(targetPath)
+            shortcut.IconLocation = targetPath & ",0"
+            shortcut.Save()
+        Catch
+        End Try
     End Sub
 End Class
