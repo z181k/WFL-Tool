@@ -55,7 +55,11 @@ public sealed partial class MainWindow : Window
             ResizeAndCenter();
             ApplyTitleBarTheme();
         };
-        Activated += (_, _) => ApplyTitleBarTheme();
+        Activated += (_, _) =>
+        {
+            PageWindow.Active = null;
+            ApplyTitleBarTheme();
+        };
 
         UpdateThemeUi();
         UpdateVersionUi();
@@ -75,6 +79,7 @@ public sealed partial class MainWindow : Window
         Closed += MainWindow_Closed;
 
         RootGrid.KeyDown += RootGrid_KeyDown;
+        MenuSettingsItem.AddHandler(UIElement.TappedEvent, new TappedEventHandler(MenuSettingsItem_Tapped), true);
 
         NavigateTo("home", showBack: false, pushHistory: false);
     }
@@ -187,6 +192,29 @@ public sealed partial class MainWindow : Window
     private void MenuSettings_Click(object sender, RoutedEventArgs e)
     {
         NavigateTo("settings", showBack: true);
+    }
+
+    private void MenuSettingsItem_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        NavigateTo("settings", showBack: true);
+        e.Handled = true;
+    }
+
+    private void VersionText_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        AppSettings.Set("LegacyHomeUI", AppSettings.LegacyHomeUi switch
+        {
+            "True" => "OnlyVersion",
+            "OnlyVersion" => "OnlyAppName",
+            "OnlyAppName" => "5",
+            _ => "True",
+        });
+        UpdateVersionUi();
+        if (_currentPage is SettingsPage settingsPage)
+        {
+            settingsPage.RefreshHomeStyleSelection();
+        }
+        e.Handled = true;
     }
 
     private void SettingsMenuButton_Tapped(object sender, TappedRoutedEventArgs e)

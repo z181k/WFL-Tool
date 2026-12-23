@@ -16,12 +16,25 @@ public sealed class PageWindow : Window
     private static readonly List<PageWindow> OpenWindows = new();
     private readonly string _tag;
 
+    public static PageWindow? Active { get; set; }
+
     public PageWindow(string tag)
     {
         _tag = tag;
-        Title = tag == "more" ? "查看更多  -  WFL Tool" : "系统附件  -  WFL Tool";
+        Title = tag switch
+        {
+            "more" => "查看更多  -  WFL Tool",
+            "accessories" => "系统附件  -  WFL Tool",
+            "msdt" => "MSDT 疑难解答  -  WFL Tool",
+            "system" => "系统修改  -  WFL Tool",
+            "kms" => "密钥管理服务  -  WFL Tool",
+            "about" => "关于  -  WFL Tool",
+            "tutorial" => "任务栏透明度设置教程  -  WFL Tool",
+            _ => "WFL Tool",
+        };
 
         var root = new Grid();
+        root.RequestedTheme = ThemeService.ElementTheme;
         var frame = new Frame();
         frame.Content = MainWindow.CreatePageForWindow(tag);
         root.Children.Add(frame);
@@ -37,11 +50,20 @@ public sealed class PageWindow : Window
 
         WindowRegistry.Add(this);
         OpenWindows.Add(this);
+        Activated += (_, _) => Active = this;
 
         Closed += (_, _) =>
         {
             WindowRegistry.Remove(this);
             OpenWindows.Remove(this);
+            if (ReferenceEquals(Active, this))
+            {
+                Active = null;
+            }
+            if (WindowRegistry.MainWindow is null && OpenWindows.Count == 0)
+            {
+                Application.Current.Exit();
+            }
         };
 
         try

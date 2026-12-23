@@ -55,6 +55,20 @@ public partial class App : Application
             return;
         }
 
+        if (StartupOptions.OpenRunDialog)
+        {
+            Launcher.ShowRunDialog(IntPtr.Zero, StartupOptions.RunDialogTitle, StartupOptions.RunDialogDescription);
+            Exit();
+            return;
+        }
+
+        if (AppSettings.LegacyMoreUi &&
+            StartupOptions.Page is "more" or "accessories" or "msdt")
+        {
+            PageWindow.Open(StartupOptions.Page);
+            return;
+        }
+
         if (StartupOptions.EulaOnly)
         {
             var eula = new EulaWindow(readOnly: true);

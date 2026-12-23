@@ -72,6 +72,17 @@ public sealed partial class SettingsPage : Page, IAppPage
         VersionFooter.Text = $"WFL Tool  v{ProductInfo.Version}  ·  Build {ProductInfo.Build}  ·  {ProductInfo.BetaDisplay}  ·  x64";
     }
 
+    public void RefreshHomeStyleSelection()
+    {
+        HomeStyleOptions.SelectedIndex = AppSettings.LegacyHomeUi switch
+        {
+            "True" => 1,
+            "OnlyVersion" => 2,
+            "OnlyAppName" => 3,
+            _ => 0,
+        };
+    }
+
     private void UpdateResetPromptVisibility()
     {
         ResetExplorerPromptButton.Visibility = AppSettings.NoMsgReExp ? Visibility.Visible : Visibility.Collapsed;

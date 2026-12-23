@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Text;
 using Microsoft.Win32;
 
 namespace WFLTool.Core;
@@ -224,6 +225,55 @@ public static class Launcher
     // ---------------------------------------------------------------- Win32
     private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RECT
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
+    private const uint SWP_NOSIZE = 0x0001;
+    private const uint SWP_NOZORDER = 0x0004;
+    private const uint SWP_NOACTIVATE = 0x0010;
+    private const uint SPI_GETWORKAREA = 0x0030;
+
+    [DllImport("user32.dll")]
+    private static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsWindowVisible(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetClassName(IntPtr hWnd, StringBuilder className, int maxCount);
+
+    [DllImport("user32.dll")]
+    private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetWindowPos(
+        IntPtr hWnd,
+        IntPtr hWndInsertAfter,
+        int x,
+        int y,
+        int cx,
+        int cy,
+        uint uFlags);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetDpiForWindow(IntPtr hWnd);
+
+    [DllImport("user32.dll")]
+    private static extern bool SystemParametersInfo(
+        uint uiAction,
+        uint uiParam,
+        out RECT pvParam,
+        uint fWinIni);
+
     [DllImport("shell32.dll", EntryPoint = "#61", CharSet = CharSet.Unicode, CallingConvention = CallingConvention.StdCall)]
     private static extern void RunFileDlg(
         IntPtr hwndOwner,
@@ -238,10 +288,78 @@ public static class Launcher
     {
         try
         {
+            PositionRunDialogAtBottomLeft();
             RunFileDlg(owner, IntPtr.Zero, null, title, description, 0);
         }
         catch
         {
         }
+    }
+
+    private static void PositionRunDialogAtBottomLeft()
+    {
+        Task.Run(() =>
+        {
+            try
+            {
+                var processId = (uint)Environment.ProcessId;
+                for (var attempt = 0; attempt < 200; attempt++)
+                {
+                    Thread.Sleep(20);
+
+                    var dialog = IntPtr.Zero;
+                    EnumWindows((hWnd, _) =>
+                    {
+                        if (!IsWindowVisible(hWnd))
+                        {
+                            return true;
+                        }
+
+                        GetWindowThreadProcessId(hWnd, out var windowProcessId);
+                        if (windowProcessId != processId)
+                        {
+                            return true;
+                        }
+
+                        var className = new StringBuilder(64);
+                        GetClassName(hWnd, className, className.Capacity);
+                        if (className.ToString() != "#32770")
+                        {
+                            return true;
+                        }
+
+                        dialog = hWnd;
+                        return false;
+                    }, IntPtr.Zero);
+
+                    if (dialog == IntPtr.Zero)
+                    {
+                        continue;
+                    }
+
+                    if (!GetWindowRect(dialog, out var rect) ||
+                        !SystemParametersInfo(SPI_GETWORKAREA, 0, out var workArea, 0))
+                    {
+                        return;
+                    }
+
+                    var scale = Math.Max(1.0, GetDpiForWindow(dialog) / 96.0);
+                    var x = workArea.Left + (int)Math.Round(8 * scale);
+                    var y = workArea.Bottom - (rect.Bottom - rect.Top) - (int)Math.Round(2 * scale);
+                    SetWindowPos(
+                        dialog,
+                        IntPtr.Zero,
+                        x,
+                        y,
+                        0,
+                        0,
+                        SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+                    return;
+                }
+            }
+            catch
+            {
+            }
+        });
     }
 }

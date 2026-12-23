@@ -163,20 +163,24 @@
                                    VerticalAlignment="Center"
                                    FontSize="12"
                                    Foreground="{ThemeResource MutedTextBrush}"
-                     Text="WFL Tool  v17.7" />
-                        <Button x:Name="MenuSettingsButton"
-                                Width="36"
-                                Height="32"
-                                Padding="0"
-                                VerticalAlignment="Center"
-                                Background="Transparent"
-                                BorderThickness="0"
-                                CornerRadius="0"
-                                Click="MenuSettings_Click"
-                                AutomationProperties.Name="设置"
-                                ToolTipService.ToolTip="WFL Tool 选项">
-                            <FontIcon Glyph="&#xE713;" FontSize="16" />
-                        </Button>
+                                   IsTapEnabled="True"
+                                   Tapped="VersionText_Tapped"
+                                   ToolTipService.ToolTip="点击切换版本显示样式"
+                                   Text="WFL Tool  v17.7" />
+                        <MenuBar Height="32"
+                                 VerticalAlignment="Center"
+                                 HorizontalAlignment="Right"
+                                 Background="Transparent">
+                            <MenuBarItem x:Name="MenuSettingsItem"
+                                         Title="&#xE713;"
+                                         FontSize="16"
+                                         AutomationProperties.Name="设置"
+                                         ToolTipService.ToolTip="WFL Tool 选项">
+                                <MenuBarItem.Resources>
+                                    <FontFamily x:Key="ContentControlThemeFontFamily">Segoe Fluent Icons</FontFamily>
+                                </MenuBarItem.Resources>
+                            </MenuBarItem>
+                        </MenuBar>
                     </StackPanel>
                 </Grid>
             </Border>

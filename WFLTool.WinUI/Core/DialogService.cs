@@ -1,12 +1,25 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using WFLTool.Windows;
 
 namespace WFLTool.Core;
 
 /// <summary>ContentDialog 封装，替代旧版 Form16 自定义消息窗口与 MsgBox。</summary>
 public static class DialogService
 {
-    public static XamlRoot? Root => WindowRegistry.MainXamlRoot;
+    public static XamlRoot? Root
+    {
+        get
+        {
+            if (PageWindow.Active?.Content is FrameworkElement activeRoot &&
+                activeRoot.XamlRoot is { } activeXamlRoot)
+            {
+                return activeXamlRoot;
+            }
+
+            return WindowRegistry.MainXamlRoot;
+        }
+    }
 
     /// <summary>
     /// WinUI 3 已知问题：ContentDialog 在 ShowAsync 前不显式指定样式时，入场动画会丢失。
@@ -16,6 +29,7 @@ public static class DialogService
     {
         try
         {
+            dialog.RequestedTheme = ThemeService.ElementTheme;
             dialog.Style = (Style)Application.Current.Resources["DefaultContentDialogStyle"];
         }
         catch
