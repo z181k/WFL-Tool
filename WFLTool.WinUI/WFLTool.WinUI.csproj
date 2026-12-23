@@ -22,10 +22,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <AssemblyTitle>WFL Tool</AssemblyTitle>
+    <AssemblyTitle>WFL Tool WinUI 版</AssemblyTitle>
     <Product>电脑功能启动器 (x64)</Product>
-    <Company>© 2026 董博涛</Company>
-    <Copyright>版权所有 © 2026 董博涛 保留所有权利.</Copyright>
+    <Company>© 董博涛</Company>
+    <Copyright>版权所有 © 董博涛 保留所有权利.</Copyright>
     <Description>WFL Tool</Description>
     <Version>17.7.9826.1</Version>
     <AssemblyVersion>17.7.9826.1</AssemblyVersion>
@@ -34,6 +34,7 @@
     <DefaultLanguage>zh-CN</DefaultLanguage>
     <AppxBundle>Never</AppxBundle>
     <AppxMSBuildToolsPath Condition="'$(AppxMSBuildToolsPath)' == '' and Exists('D:\VSBuildTools\MSBuild\Microsoft\VisualStudio\v17.0\AppxPackage\Microsoft.Build.AppxPackage.dll')">D:\VSBuildTools\MSBuild\Microsoft\VisualStudio\v17.0\AppxPackage\</AppxMSBuildToolsPath>
+    <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -78,16 +79,14 @@
   <!-- 将 EWV2viewer 的生成输出放到 WFLTool.exe 同目录的 EWV2viewer 文件夹。 -->
   <Target Name="CopyEWV2viewer" AfterTargets="Build" Condition="Exists('$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe')">
     <ItemGroup>
-      <EWV2viewerFiles Include="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\**\*"
-                        Exclude="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe.WebView2\**" />
+      <EWV2viewerFiles Include="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\**\*" Exclude="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe.WebView2\**" />
     </ItemGroup>
     <Copy SourceFiles="@(EWV2viewerFiles)" DestinationFiles="@(EWV2viewerFiles->'$(OutDir)EWV2viewer\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>
 
   <Target Name="CopyEWV2viewerPublish" AfterTargets="Publish" Condition="Exists('$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe')">
     <ItemGroup>
-      <EWV2viewerPublishFiles Include="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\**\*"
-                               Exclude="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe.WebView2\**" />
+      <EWV2viewerPublishFiles Include="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\**\*" Exclude="$(MSBuildThisFileDirectory)..\EWV2viewer\bin\x64\$(Configuration)\EWV2viewer.exe.WebView2\**" />
     </ItemGroup>
     <Copy SourceFiles="@(EWV2viewerPublishFiles)" DestinationFiles="@(EWV2viewerPublishFiles->'$(PublishDir)EWV2viewer\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
   </Target>

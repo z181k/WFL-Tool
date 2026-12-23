@@ -11,9 +11,9 @@ Imports System.Runtime.InteropServices
 
 <Assembly: AssemblyTitle("WFL Tool 安装/卸载程序")>
 <Assembly: AssemblyDescription("")>
-<Assembly: AssemblyCompany("© 2026 董博涛")>
+<Assembly: AssemblyCompany("© 董博涛")>
 <Assembly: AssemblyProduct("电脑功能启动器 (x64)")>
-<Assembly: AssemblyCopyright("版权所有 © 2026 董博涛 保留所有权利.")>
+<Assembly: AssemblyCopyright("版权所有 © 董博涛 保留所有权利.")>
 <Assembly: AssemblyTrademark("")>
 
 <Assembly: ComVisible(False)>

@@ -52,7 +52,7 @@
                     <StackPanel Spacing="8">
                         <TextBlock Text="WFL Tool 让修改系统变得更加容易，让系统附件更加易于寻找。" TextWrapping="Wrap" />
                         <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource MutedTextBrush}">
-                            版权所有 © 2021-2026 董博涛. 保留所有权利。
+                            版权所有 © 董博涛. 保留所有权利。
                         </TextBlock>
                         <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource MutedTextBrush}">
                             本软件是 Apache-2.0 许可证的开源软件。使用本软件源码需同时遵守 WFL Tool 软件许可协议和 Apache-2.0 许可证。

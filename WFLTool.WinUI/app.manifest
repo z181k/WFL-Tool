@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.0.0.0" name="WFLTool.app" />
+  <assemblyIdentity version="17.78.9826.0" name="WFLTool.app" />
+  <!--此处内容于15.0统一修改为：主版本.此build对应的的一个副版本+此build规划中对应的的最后一个副版本.构建版本.0-->
   <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
     <application>
       <!-- Windows 10 / 11 -->
