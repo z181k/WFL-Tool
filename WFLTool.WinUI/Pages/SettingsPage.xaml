@@ -76,10 +76,10 @@
                         </Grid>
 
                         <StackPanel Spacing="6">
-                            <TextBlock Text="查看更多和系统附件的打开方式" FontWeight="SemiBold" />
+                            <TextBlock Text="页面打开方式" FontWeight="SemiBold" />
                             <RadioButtons x:Name="OpenModeOptions" SelectionChanged="OpenModeOptions_SelectionChanged">
-                                <x:String>新版：当前窗口内打开，带返回键</x:String>
-                                <x:String>旧版：弹出独立窗口</x:String>
+                                <x:String>当前窗口内打开，带返回键</x:String>
+                                <x:String>新页面打开方式</x:String>
                             </RadioButtons>
                         </StackPanel>
                     </StackPanel>

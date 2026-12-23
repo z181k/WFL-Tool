@@ -10,8 +10,25 @@ public static class AppSettings
 {
     public const string ProductKeyPath = @"Software\DBT\WFL Tool";
 
+    private static readonly HashSet<string> EnterprisePolicyStateKeys = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "OPEN",
+        "EULA",
+        "License",
+        "Preview",
+        "RCPreview",
+    };
+
+    private static bool CanReadUserSetting(string name) =>
+        !EnterpriseNotShow || EnterprisePolicyStateKeys.Contains(name);
+
     public static string Get(string name, string fallback = "")
     {
+        if (!CanReadUserSetting(name))
+        {
+            return fallback;
+        }
+
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(ProductKeyPath, false);
@@ -38,6 +55,11 @@ public static class AppSettings
 
     public static int GetInt(string name, int fallback = 0)
     {
+        if (!CanReadUserSetting(name))
+        {
+            return fallback;
+        }
+
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(ProductKeyPath, false);

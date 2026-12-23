@@ -63,10 +63,19 @@ public partial class App : Application
         }
 
         if (AppSettings.LegacyMoreUi &&
-            StartupOptions.Page is "more" or "accessories" or "msdt")
+            StartupOptions.Page != "home")
         {
-            PageWindow.Open(StartupOptions.Page);
-            return;
+            if (StartupOptions.Page == "settings" && AppSettings.EnterpriseNotShow)
+            {
+                StartupOptions.Page = "home";
+                StartupOptions.HideBack = false;
+                StartupOptions.ForceOverlay = false;
+            }
+            else
+            {
+                PageWindow.Open(StartupOptions.Page);
+                return;
+            }
         }
 
         if (StartupOptions.EulaOnly)

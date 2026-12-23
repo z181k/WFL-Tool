@@ -11,22 +11,33 @@ public static class AppNavigation
 
     public static void Open(string tag, bool showBack = true)
     {
+        if (tag == "settings" && AppSettings.EnterpriseNotShow)
+        {
+            return;
+        }
+
+        if (tag == "home")
+        {
+            if (Shell is not null)
+            {
+                Shell.NavigateTo("home", showBack: false);
+            }
+            return;
+        }
+
         if (PageWindow.Active is not null)
         {
             PageWindow.Open(tag);
             return;
         }
 
-        if (Shell is null)
+        if (AppSettings.LegacyMoreUi)
         {
             PageWindow.Open(tag);
             return;
         }
 
-        if (tag is "more" or "accessories" or "msdt" &&
-            AppSettings.LegacyMoreUi &&
-            !App.Current.StartupOptions.ForceOverlay &&
-            !App.Current.StartupOptions.HideBack)
+        if (Shell is null)
         {
             PageWindow.Open(tag);
             return;

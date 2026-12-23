@@ -19,8 +19,10 @@ public sealed partial class MainWindow : Window
     private string _currentTag = "";
     private readonly List<string> _history = new();
     private bool _exiting;
+    private bool _showBack;
     private TrayIcon? _tray;
     private bool _trayBalloonShown;
+    private string _enterpriseHomeUi = "5";
 
     public MainWindow(StartupOptions startup)
     {
@@ -87,6 +89,7 @@ public sealed partial class MainWindow : Window
 
         RootGrid.KeyDown += RootGrid_KeyDown;
         MenuSettingsItem.AddHandler(UIElement.TappedEvent, new TappedEventHandler(MenuSettingsItem_Tapped), true);
+        HomeMenuItem.AddHandler(UIElement.TappedEvent, new TappedEventHandler(HomeMenuItem_Tapped), true);
 
         NavigateTo("home", showBack: false, pushHistory: false);
     }
@@ -122,6 +125,13 @@ public sealed partial class MainWindow : Window
             tag = "home";
         }
 
+        if (tag == "settings" && AppSettings.EnterpriseNotShow)
+        {
+            tag = "home";
+            showBack = false;
+            pushHistory = false;
+        }
+
         if (pushHistory && !string.IsNullOrEmpty(_currentTag) && _currentTag != tag)
         {
             _history.Add(_currentTag);
@@ -145,8 +155,8 @@ public sealed partial class MainWindow : Window
         ContentFrame.Content = ui;
         _currentTag = tag;
         Title = tag == "home" ? "WFL Tool" : $"WFL Tool  -  {PageTitle(tag)}";
-        AppTitleBar.IsBackButtonVisible = true;
-        AppTitleBar.IsBackButtonEnabled = showBack;
+        _showBack = showBack;
+        UpdateBackButton();
     }
 
     private static Page CreatePage(string tag) => tag switch
@@ -198,17 +208,38 @@ public sealed partial class MainWindow : Window
 
     private void MenuSettings_Click(object sender, RoutedEventArgs e)
     {
-        NavigateTo("settings", showBack: true);
+        AppNavigation.Open("settings", showBack: true);
     }
 
     private void MenuSettingsItem_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        NavigateTo("settings", showBack: true);
+        AppNavigation.Open("settings", showBack: true);
+        e.Handled = true;
+    }
+
+    private void HomeMenuItem_Tapped(object sender, TappedRoutedEventArgs e)
+    {
+        _history.Clear();
+        NavigateTo("home", showBack: false, pushHistory: false);
         e.Handled = true;
     }
 
     private void VersionText_Tapped(object sender, TappedRoutedEventArgs e)
     {
+        if (AppSettings.EnterpriseNotShow)
+        {
+            _enterpriseHomeUi = _enterpriseHomeUi switch
+            {
+                "True" => "OnlyVersion",
+                "OnlyVersion" => "OnlyAppName",
+                "OnlyAppName" => "5",
+                _ => "True",
+            };
+            UpdateVersionUi();
+            e.Handled = true;
+            return;
+        }
+
         AppSettings.Set("LegacyHomeUI", AppSettings.LegacyHomeUi switch
         {
             "True" => "OnlyVersion",
@@ -226,12 +257,12 @@ public sealed partial class MainWindow : Window
 
     private void SettingsMenuButton_Tapped(object sender, TappedRoutedEventArgs e)
     {
-        NavigateTo("settings", showBack: true);
+        AppNavigation.Open("settings", showBack: true);
     }
 
     private void SettingsMenuButton_PointerReleased(object sender, PointerRoutedEventArgs e)
     {
-        NavigateTo("settings", showBack: true);
+        AppNavigation.Open("settings", showBack: true);
     }
 
     private void RootGrid_KeyDown(object sender, KeyRoutedEventArgs e)
@@ -285,7 +316,8 @@ public sealed partial class MainWindow : Window
 
     private void UpdateVersionUi()
     {
-        VersionText.Text = AppSettings.LegacyHomeUi switch
+        var legacyHomeUi = AppSettings.EnterpriseNotShow ? _enterpriseHomeUi : AppSettings.LegacyHomeUi;
+        VersionText.Text = legacyHomeUi switch
         {
             "True" => $"欢迎使用  v{ProductInfo.Version}",
             "OnlyVersion" => $"v{ProductInfo.Version}",
@@ -298,6 +330,14 @@ public sealed partial class MainWindow : Window
     {
         UpdateThemeUi();
         UpdateVersionUi();
+        UpdateBackButton();
+    }
+
+    private void UpdateBackButton()
+    {
+        var independentMode = AppSettings.LegacyMoreUi;
+        AppTitleBar.IsBackButtonVisible = !independentMode;
+        AppTitleBar.IsBackButtonEnabled = !independentMode && _showBack;
     }
 
     // ------------------------------------------------------------ 菜单
@@ -328,7 +368,6 @@ public sealed partial class MainWindow : Window
         ["查看更多"] = "more",
         ["系统附件"] = "accessories",
         ["选项"] = "settings-page",
-        ["清除数据"] = "clear-data-page",
         ["退出"] = "exit-app",
         ["设置"] = "settings",
         ["Windows 安全中心"] = "defender",
@@ -374,19 +413,6 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void ThemeLight_Click(object sender, RoutedEventArgs e) => SetThemeFromMenu(AppTheme.Light);
-
-    private void ThemeDark_Click(object sender, RoutedEventArgs e) => SetThemeFromMenu(AppTheme.Dark);
-
-    private void ThemeAuto_Click(object sender, RoutedEventArgs e) => SetThemeFromMenu(AppTheme.System);
-
-    private void SetThemeFromMenu(AppTheme theme)
-    {
-        ThemeService.Set(theme);
-        UpdateThemeUi();
-        UpdateMenuState();
-    }
-
     private async void AutoUpdateOn_Click(object sender, RoutedEventArgs e)
     {
         ToolActions.Run("windows-auto-update-on");
@@ -411,13 +437,7 @@ public sealed partial class MainWindow : Window
 
     private void UpdateMenuState()
     {
-        var theme = ThemeService.Current;
-        ThemeLightItem.IsChecked = theme == AppTheme.Light;
-        ThemeDarkItem.IsChecked = theme == AppTheme.Dark;
-        ThemeAutoItem.IsChecked = theme == AppTheme.System;
-
-        ThemeMenuBarItem.IsEnabled = SystemInfo.CurrentBuild >= 19041;
-        ThemeAutoItem.IsEnabled = SystemInfo.CurrentBuild >= 22000;
+        var enterpriseNotShow = AppSettings.EnterpriseNotShow;
 
         UwpExplorerMenuItem.IsEnabled = SystemInfo.CurrentBuild >= 18362;
         BatteryMenuItem.IsEnabled = SystemInfo.CurrentBuild >= 18362;
@@ -432,7 +452,10 @@ public sealed partial class MainWindow : Window
         SystemTweaksMenuItem.Visibility = ProductInfo.NewUi is "NSet" or "NSetMod" or "NMod"
             ? Visibility.Collapsed
             : Visibility.Visible;
-        SettingsMenuItem.Visibility = AppSettings.EnterpriseNotShow ? Visibility.Collapsed : Visibility.Visible;
+        SettingsSeparator.Visibility = enterpriseNotShow ? Visibility.Collapsed : Visibility.Visible;
+        SettingsMenuItem.Visibility = enterpriseNotShow ? Visibility.Collapsed : Visibility.Visible;
+        MenuSettingsItem.Visibility = enterpriseNotShow ? Visibility.Collapsed : Visibility.Visible;
+        HomeMenuItem.Visibility = AppSettings.LegacyMoreUi ? Visibility.Collapsed : Visibility.Visible;
 
         var noAutoUpdate = 0;
         try

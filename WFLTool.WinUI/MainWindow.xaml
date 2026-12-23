@@ -41,7 +41,6 @@
                     </Grid.ColumnDefinitions>
                 <MenuBar x:Name="MainMenu" Grid.Column="0" HorizontalAlignment="Left" Background="Transparent">
                 <MenuBarItem Title="功能" AccessKey="F">
-                    <MenuFlyoutItem Text="主页" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="浏览文件…" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="运行…" Click="MenuItem_Click" />
                     <MenuFlyoutSeparator />
@@ -82,11 +81,12 @@
                     <MenuFlyoutSeparator />
                     <MenuFlyoutItem Text="查看更多" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="系统附件" Click="MenuItem_Click" />
-                    <MenuFlyoutSeparator />
+                    <MenuFlyoutSeparator x:Name="SettingsSeparator" />
                     <MenuFlyoutItem x:Name="SettingsMenuItem" Text="选项" Click="MenuItem_Click" />
-                    <MenuFlyoutItem Text="清除数据" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="退出" Click="MenuItem_Click" />
                 </MenuBarItem>
+
+                <MenuBarItem x:Name="HomeMenuItem" Title="主页" />
 
                 <MenuBarItem Title="UWP 应用" AccessKey="W">
                     <MenuFlyoutItem Text="设置" Click="MenuItem_Click" />
@@ -136,13 +136,6 @@
                     <MenuFlyoutItem Text="进入 WinRE" Click="MenuItem_Click" />
                     <MenuFlyoutSeparator />
                     <MenuFlyoutItem Text="快速关机" Click="MenuItem_Click" />
-                </MenuBarItem>
-
-                <MenuBarItem x:Name="ThemeMenuBarItem" Title="主题">
-                    <ToggleMenuFlyoutItem x:Name="ThemeLightItem" Text="亮色" Click="ThemeLight_Click" />
-                    <ToggleMenuFlyoutItem x:Name="ThemeDarkItem" Text="暗色" Click="ThemeDark_Click" />
-                    <MenuFlyoutSeparator />
-                    <ToggleMenuFlyoutItem x:Name="ThemeAutoItem" Text="跟随系统" Click="ThemeAuto_Click" />
                 </MenuBarItem>
 
                 <MenuBarItem Title="帮助" AccessKey="H">

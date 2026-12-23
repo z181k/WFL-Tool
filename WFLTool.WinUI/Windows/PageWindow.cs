@@ -30,6 +30,7 @@ public sealed class PageWindow : Window
             "system" => "系统修改",
             "kms" => "密钥管理服务",
             "about" => "关于",
+            "settings" => "WFL Tool 选项",
             "tutorial" => "任务栏透明度设置教程",
             _ => "",
         };

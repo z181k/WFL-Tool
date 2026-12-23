@@ -166,6 +166,7 @@ public sealed partial class SettingsPage : Page, IAppPage
         {
             AppSettings.Set("LegacyMoreUI", "5");
         }
+        (WindowRegistry.MainWindow as MainWindow)?.RefreshShellUi();
     }
 
     private void CctOptions_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -228,7 +229,14 @@ public sealed partial class SettingsPage : Page, IAppPage
             "/c rd \"%localappdata%\\WFL Tool\\EWV2viewer\\EWV2viewer.exe.webview2\" /s /q", hidden: true);
 
         AppSettings.Set("EULA", "CleanData");
-        (WindowRegistry.MainWindow as MainWindow)?.ExitApp();
+        if (WindowRegistry.MainWindow is MainWindow main)
+        {
+            main.ExitApp();
+        }
+        else
+        {
+            Application.Current.Exit();
+        }
     }
 
     private void BackButton_Click(object sender, RoutedEventArgs e) => BackRequested?.Invoke(this, EventArgs.Empty);
