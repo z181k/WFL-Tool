@@ -397,6 +397,7 @@ public sealed partial class MainWindow : Window
         ["重启"] = "restart",
         ["进入 WinRE"] = "winre",
         ["快速关机"] = "quick-shutdown",
+        ["快速重启"] = "quick-restart",
         ["查看更多内部功能"] = "settings-page",
         ["获取帮助"] = "help-center",
         ["发送反馈 (邮箱)"] = "feedback",

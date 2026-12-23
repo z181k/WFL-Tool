@@ -31,7 +31,7 @@ public sealed partial class HomePage : Page, IAppPage
         // ---------------------------------------------------------- 快速操作
         QuickItems.Add(new ToolItem
         {
-            Glyph = "\uE768",
+            Glyph = "\uEC50",
             Title = "启动资源管理器",
             Description = "重新打开 Windows 桌面与任务栏",
             Tag = "explorer-start",
@@ -74,7 +74,7 @@ public sealed partial class HomePage : Page, IAppPage
         });
         ToolItems.Add(new ToolItem
         {
-            Glyph = "\uE8EF",
+            Glyph = "\uE74C",
             Title = "注册表编辑器",
             Description = "左键打开 regedit，右键可多开 / x86",
             Tag = "regedit",

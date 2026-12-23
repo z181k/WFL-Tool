@@ -136,6 +136,7 @@
                     <MenuFlyoutItem Text="进入 WinRE" Click="MenuItem_Click" />
                     <MenuFlyoutSeparator />
                     <MenuFlyoutItem Text="快速关机" Click="MenuItem_Click" />
+                    <MenuFlyoutItem Text="快速重启" Click="MenuItem_Click" />
                 </MenuBarItem>
 
                 <MenuBarItem Title="帮助" AccessKey="H">

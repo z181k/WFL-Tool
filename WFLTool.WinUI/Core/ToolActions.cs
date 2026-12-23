@@ -376,6 +376,9 @@ public static class ToolActions
             case "quick-shutdown":
                 Launcher.Start(Path.Combine(AppContext.BaseDirectory, "QuickShutdown.exe"), "/s", hidden: true);
                 break;
+            case "quick-restart":
+                Launcher.Start(Path.Combine(AppContext.BaseDirectory, "QuickShutdown.exe"), "/r", hidden: true);
+                break;
 
             // ---------------------------------------------------------- 高级功能
             case "cmd-disable":
