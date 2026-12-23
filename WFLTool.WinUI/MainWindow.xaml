@@ -163,7 +163,7 @@
                                    VerticalAlignment="Center"
                                    FontSize="12"
                                    Foreground="{ThemeResource MutedTextBrush}"
-                     Text="WFL Tool  v17.6" />
+                     Text="WFL Tool  v17.7" />
                         <Button x:Name="MenuSettingsButton"
                                 Width="36"
                                 Height="32"

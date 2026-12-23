@@ -42,9 +42,9 @@
                         <StackPanel Spacing="6">
                             <TextBlock Text="主界面右上角显示样式" FontWeight="SemiBold" />
                             <RadioButtons x:Name="HomeStyleOptions" SelectionChanged="HomeStyleOptions_SelectionChanged">
-                                <x:String>现代 (WFL Tool  v17.6)</x:String>
-                                <x:String>伪旧 (欢迎使用  v17.6)</x:String>
-                                <x:String>仅版本号 (v17.6)</x:String>
+                                <x:String>现代 (WFL Tool  v17.7)</x:String>
+                                <x:String>伪旧 (欢迎使用  v17.7)</x:String>
+                                <x:String>仅版本号 (v17.7)</x:String>
                                 <x:String>仅软件名 (WFL Tool)</x:String>
                             </RadioButtons>
                         </StackPanel>

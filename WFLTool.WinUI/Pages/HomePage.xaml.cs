@@ -168,6 +168,15 @@ public sealed partial class HomePage : Page, IAppPage
                 message = "这是 WFL Tool 公测版本 (Beta)，有问题及时反馈。";
             }
         }
+        else if (beta is "RC" or "StoreRC")
+        {
+            if (AppSettings.Get("RCPreview") != ProductInfo.Build)
+            {
+                message = "这是 WFL Tool 发布候选版本 (RC)，有问题及时反馈。";
+                canDismiss = false;
+                AppSettings.Set("RCPreview", ProductInfo.Build);
+            }
+        }
         else if (beta is "SF" or "StoreSF")
         {
             if (AppSettings.Preview != ProductInfo.Build)

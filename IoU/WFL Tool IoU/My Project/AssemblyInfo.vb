@@ -32,6 +32,6 @@ Imports System.Runtime.InteropServices
 '通过使用 "*"，如下所示:
 ' <Assembly: AssemblyVersion("1.0.*")>
 
-<Assembly: AssemblyVersion("17.6.9824.2")>
-<Assembly: AssemblyFileVersion("17.6.9824.2")>
+<Assembly: AssemblyVersion("17.7.9826.1")>
+<Assembly: AssemblyFileVersion("17.7.9826.1")>
 <Assembly: NeutralResourcesLanguage("zh-Hans")>

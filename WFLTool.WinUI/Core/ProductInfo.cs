@@ -3,12 +3,12 @@ namespace WFLTool.Core;
 /// <summary>产品版本信息（对应旧版 Loadpga 中隐藏的 Ver / Build / Beta / NewUI 标签）。</summary>
 public static class ProductInfo
 {
-    public const string Version = "17.6";
-    public const string Build = "9824.2";
+    public const string Version = "17.7";
+    public const string Build = "9826.1";
 #if STORE_BUILD
-    public static string Beta => "StoreB2";
+    public static string Beta => "StoreRC";
 #else
-    public static string Beta => "B2";
+    public static string Beta => "RC";
 #endif
 
     /// <summary>Legacy / NSet / NSetMod / NMod —— 由产品定制构建写入。</summary>

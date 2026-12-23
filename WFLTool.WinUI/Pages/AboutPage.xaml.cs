@@ -110,6 +110,6 @@ public sealed partial class AboutPage : Page, IAppPage
     public void SetBackVisible(bool visible) => BackButton.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
 
     private const string Changelog =
-        "Build 9824.2\n\n" +
+        "Build 9826.1\n\n" +
         "使用 WinUI 3 重构界面。";
 }
