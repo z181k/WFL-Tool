@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.Win32;
 using WFLTool.Core;
 using Windows.Graphics;
+using Microsoft.UI.Xaml.Media;
 
 namespace WFLTool.Windows;
 
@@ -75,6 +76,7 @@ public sealed partial class EulaWindow : Window
             };
         }
         ExtendsContentIntoTitleBar = true;
+        SystemBackdrop = new MicaBackdrop();
         SetTitleBar(EulaTitleBar);
         try
         {
