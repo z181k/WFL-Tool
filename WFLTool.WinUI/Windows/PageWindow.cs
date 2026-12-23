@@ -2,6 +2,7 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 using WFLTool.Core;
 using Windows.Graphics;
 
@@ -21,24 +22,62 @@ public sealed class PageWindow : Window
     public PageWindow(string tag)
     {
         _tag = tag;
-        Title = tag switch
+        var pageTitle = tag switch
         {
-            "more" => "查看更多  -  WFL Tool",
-            "accessories" => "系统附件  -  WFL Tool",
-            "msdt" => "MSDT 疑难解答  -  WFL Tool",
-            "system" => "系统修改  -  WFL Tool",
-            "kms" => "密钥管理服务  -  WFL Tool",
-            "about" => "关于  -  WFL Tool",
-            "tutorial" => "任务栏透明度设置教程  -  WFL Tool",
-            _ => "WFL Tool",
+            "more" => "查看更多",
+            "accessories" => "系统附件",
+            "msdt" => "MSDT 疑难解答",
+            "system" => "系统修改",
+            "kms" => "密钥管理服务",
+            "about" => "关于",
+            "tutorial" => "任务栏透明度设置教程",
+            _ => "",
         };
+        var windowTitle = string.IsNullOrEmpty(pageTitle) ? "WFL Tool" : $"{pageTitle}  -  WFL Tool";
+        Title = windowTitle;
 
         var root = new Grid();
         root.RequestedTheme = ThemeService.ElementTheme;
+        root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+
+        var titleBar = new TitleBar
+        {
+            Title = windowTitle,
+            Subtitle = string.Empty,
+            Height = 45,
+            IsBackButtonVisible = false,
+            IsBackButtonEnabled = false,
+            IsPaneToggleButtonVisible = false,
+        };
+        var logoPath = Path.Combine(AppContext.BaseDirectory, "Assets", "logo256.png");
+        if (File.Exists(logoPath))
+        {
+            titleBar.IconSource = new ImageIconSource
+            {
+                ImageSource = new BitmapImage(new Uri(logoPath)),
+            };
+        }
+        Grid.SetRow(titleBar, 0);
+        root.Children.Add(titleBar);
+
         var frame = new Frame();
         frame.Content = MainWindow.CreatePageForWindow(tag);
+        Grid.SetRow(frame, 1);
         root.Children.Add(frame);
         Content = root;
+        ExtendsContentIntoTitleBar = true;
+        SetTitleBar(titleBar);
+        try
+        {
+            AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
+        }
+        catch
+        {
+        }
+
+        root.Loaded += (_, _) => ThemeService.ApplyTitleBarTheme(this);
+        root.ActualThemeChanged += (_, _) => ThemeService.ApplyTitleBarTheme(this);
 
         SystemBackdrop = new MicaBackdrop();
 

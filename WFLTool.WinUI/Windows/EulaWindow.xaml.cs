@@ -1,5 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.Win32;
 using WFLTool.Core;
 using Windows.Graphics;
@@ -63,6 +65,26 @@ public sealed partial class EulaWindow : Window
         }
 
         RootGrid.RequestedTheme = ThemeService.ElementTheme;
+        EulaTitleBar.Title = Title;
+        var logoPath = Path.Combine(AppContext.BaseDirectory, "Assets", "logo256.png");
+        if (File.Exists(logoPath))
+        {
+            EulaTitleBar.IconSource = new ImageIconSource
+            {
+                ImageSource = new BitmapImage(new Uri(logoPath)),
+            };
+        }
+        ExtendsContentIntoTitleBar = true;
+        SetTitleBar(EulaTitleBar);
+        try
+        {
+            AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
+        }
+        catch
+        {
+        }
+        RootGrid.Loaded += (_, _) => ThemeService.ApplyTitleBarTheme(this);
+        RootGrid.ActualThemeChanged += (_, _) => ThemeService.ApplyTitleBarTheme(this);
 
         try
         {

@@ -30,6 +30,13 @@ public sealed partial class MainWindow : Window
         Title = "WFL Tool";
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
+        try
+        {
+            AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
+        }
+        catch
+        {
+        }
         SystemBackdrop = new MicaBackdrop();
 
         var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "xinlogo.ico");
@@ -273,45 +280,7 @@ public sealed partial class MainWindow : Window
 
     private void ApplyTitleBarTheme()
     {
-        try
-        {
-            var dark = ThemeService.Current == AppTheme.Dark ||
-                       (ThemeService.Current == AppTheme.System &&
-                        Application.Current.RequestedTheme == ApplicationTheme.Dark);
-            var foreground = dark
-                ? global::Windows.UI.Color.FromArgb(255, 255, 255, 255)
-                : global::Windows.UI.Color.FromArgb(255, 0, 0, 0);
-            var inactive = dark
-                ? global::Windows.UI.Color.FromArgb(255, 160, 160, 160)
-                : global::Windows.UI.Color.FromArgb(255, 96, 96, 96);
-            var hover = dark
-                ? global::Windows.UI.Color.FromArgb(40, 255, 255, 255)
-                : global::Windows.UI.Color.FromArgb(20, 0, 0, 0);
-            var pressed = dark
-                ? global::Windows.UI.Color.FromArgb(70, 255, 255, 255)
-                : global::Windows.UI.Color.FromArgb(40, 0, 0, 0);
-
-            var titleBar = AppWindow.TitleBar;
-            try
-            {
-                titleBar.PreferredTheme = dark ? TitleBarTheme.Dark : TitleBarTheme.Light;
-            }
-            catch
-            {
-            }
-
-            titleBar.ButtonBackgroundColor = global::Windows.UI.Color.FromArgb(0, 0, 0, 0);
-            titleBar.ButtonInactiveBackgroundColor = global::Windows.UI.Color.FromArgb(0, 0, 0, 0);
-            titleBar.ButtonForegroundColor = foreground;
-            titleBar.ButtonInactiveForegroundColor = inactive;
-            titleBar.ButtonHoverBackgroundColor = hover;
-            titleBar.ButtonHoverForegroundColor = foreground;
-            titleBar.ButtonPressedBackgroundColor = pressed;
-            titleBar.ButtonPressedForegroundColor = foreground;
-        }
-        catch
-        {
-        }
+        ThemeService.ApplyTitleBarTheme(this);
     }
 
     private void UpdateVersionUi()

@@ -40,7 +40,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                 <MenuBar x:Name="MainMenu" Grid.Column="0" HorizontalAlignment="Left" Background="Transparent">
-                <MenuBarItem Title="功能">
+                <MenuBarItem Title="功能" AccessKey="F">
                     <MenuFlyoutItem Text="主页" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="浏览文件…" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="运行…" Click="MenuItem_Click" />
@@ -88,7 +88,7 @@
                     <MenuFlyoutItem Text="退出" Click="MenuItem_Click" />
                 </MenuBarItem>
 
-                <MenuBarItem Title="UWP 应用">
+                <MenuBarItem Title="UWP 应用" AccessKey="W">
                     <MenuFlyoutItem Text="设置" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="Windows 安全中心" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="Microsoft Store" Click="MenuItem_Click" />
@@ -102,7 +102,7 @@
                     <MenuFlyoutItem Text="查看所有应用" Click="MenuItem_Click" />
                 </MenuBarItem>
 
-                <MenuBarItem Title="电源">
+                <MenuBarItem Title="电源" AccessKey="U">
                     <MenuFlyoutItem x:Name="BatteryMenuItem" Text="电池健康信息" Click="Battery_Click" />
                     <MenuFlyoutSeparator />
                     <MenuFlyoutItem Text="锁定" Click="MenuItem_Click" />
@@ -145,7 +145,7 @@
                     <ToggleMenuFlyoutItem x:Name="ThemeAutoItem" Text="跟随系统" Click="ThemeAuto_Click" />
                 </MenuBarItem>
 
-                <MenuBarItem Title="帮助">
+                <MenuBarItem Title="帮助" AccessKey="H">
                     <MenuFlyoutItem Text="获取帮助" Click="MenuItem_Click" />
                     <MenuFlyoutItem Text="发送反馈 (邮箱)" Click="MenuItem_Click" />
                     <MenuFlyoutSeparator />

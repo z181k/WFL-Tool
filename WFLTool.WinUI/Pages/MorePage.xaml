@@ -24,10 +24,6 @@
                     </StackPanel>
                 </StackPanel>
 
-                <Button x:Name="DefragHelpButton" Style="{StaticResource LinkButtonStyle}"
-                        HorizontalAlignment="Left" Click="DefragHelp_Click"
-                        Content="碎片整理和优化驱动器功能说明 (使用前必看)" />
-
                 <TextBlock Text="系统与管理" Style="{StaticResource SectionTitleTextStyle}" />
                 <ItemsRepeater ItemsSource="{x:Bind ManagementItems}">
                     <ItemsRepeater.Layout>

@@ -119,13 +119,6 @@ public sealed partial class MorePage : Page, IAppPage
         e.Handled = true;
     }
 
-    private void DefragHelp_Click(object sender, RoutedEventArgs e)
-    {
-        EulaWindow.ShowInfo("碎片整理和优化驱动器功能说明",
-            "此功能在 Win10 及以上系统在使用固态硬盘时只有优化驱动器功能，在 Win8 及以下系统在使用固态硬盘时碎片整理功能和优化驱动器功能都有，机械硬盘所有系统都有碎片整理功能和优化驱动器功能。\n\n" +
-            "因为碎片整理会给固态硬盘造成损伤，这些在固态硬盘支持碎片整理的系统发布时没有出现或流行固态硬盘，所以请不要在固态硬盘碎片整理，并且及时关闭这些系统对固态硬盘的自动碎片整理！");
-    }
-
     private void BackButton_Click(object sender, RoutedEventArgs e) => BackRequested?.Invoke(this, EventArgs.Empty);
 
     public void SetBackVisible(bool visible) => BackButton.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;

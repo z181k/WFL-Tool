@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Windowing;
 
 namespace WFLTool.Core;
 
@@ -76,5 +77,48 @@ public static class ThemeService
     public static void Apply(FrameworkElement root)
     {
         root.RequestedTheme = ElementTheme;
+    }
+
+    public static void ApplyTitleBarTheme(Window window)
+    {
+        try
+        {
+            var dark = Current == AppTheme.Dark ||
+                       (Current == AppTheme.System &&
+                        Application.Current.RequestedTheme == ApplicationTheme.Dark);
+            var foreground = dark
+                ? global::Windows.UI.Color.FromArgb(255, 255, 255, 255)
+                : global::Windows.UI.Color.FromArgb(255, 0, 0, 0);
+            var inactive = dark
+                ? global::Windows.UI.Color.FromArgb(255, 160, 160, 160)
+                : global::Windows.UI.Color.FromArgb(255, 96, 96, 96);
+            var hover = dark
+                ? global::Windows.UI.Color.FromArgb(40, 255, 255, 255)
+                : global::Windows.UI.Color.FromArgb(20, 0, 0, 0);
+            var pressed = dark
+                ? global::Windows.UI.Color.FromArgb(70, 255, 255, 255)
+                : global::Windows.UI.Color.FromArgb(40, 0, 0, 0);
+
+            var titleBar = window.AppWindow.TitleBar;
+            try
+            {
+                titleBar.PreferredTheme = dark ? TitleBarTheme.Dark : TitleBarTheme.Light;
+            }
+            catch
+            {
+            }
+
+            titleBar.ButtonBackgroundColor = global::Windows.UI.Color.FromArgb(0, 0, 0, 0);
+            titleBar.ButtonInactiveBackgroundColor = global::Windows.UI.Color.FromArgb(0, 0, 0, 0);
+            titleBar.ButtonForegroundColor = foreground;
+            titleBar.ButtonInactiveForegroundColor = inactive;
+            titleBar.ButtonHoverBackgroundColor = hover;
+            titleBar.ButtonHoverForegroundColor = foreground;
+            titleBar.ButtonPressedBackgroundColor = pressed;
+            titleBar.ButtonPressedForegroundColor = foreground;
+        }
+        catch
+        {
+        }
     }
 }
