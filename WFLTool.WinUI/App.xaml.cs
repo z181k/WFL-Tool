@@ -27,6 +27,17 @@ public partial class App : Application
             return;
         }
 
+        var screenWidth = GetSystemMetrics(0);
+        var screenHeight = GetSystemMetrics(1);
+        if (screenWidth < 1024 || screenHeight < 720)
+        {
+            MessageBoxW(IntPtr.Zero,
+                "请在 1024x720 或更高分辨率下运行！",
+                "WFL Tool", 0x00000010);
+            Exit();
+            return;
+        }
+
         StartupOptions = StartupOptions.Parse(Environment.GetCommandLineArgs().Skip(1).ToArray());
 
         // 旧版 Loadpga 会确保 OPEN 值存在（用于安装程序识别）。
@@ -80,4 +91,7 @@ public partial class App : Application
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern int MessageBoxW(IntPtr hWnd, string text, string caption, uint type);
+
+    [DllImport("user32.dll")]
+    private static extern int GetSystemMetrics(int nIndex);
 }

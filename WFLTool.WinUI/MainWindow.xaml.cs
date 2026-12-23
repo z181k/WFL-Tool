@@ -48,6 +48,7 @@ public sealed partial class MainWindow : Window
         }
 
         RootGrid.RequestedTheme = ThemeService.ElementTheme;
+        WindowInterop.SetMinimumSize(this, 900, 600);
         ResizeAndCenter();
         RootGrid.Loaded += (_, _) =>
         {
@@ -71,7 +72,6 @@ public sealed partial class MainWindow : Window
         }
 
         AppWindow.Closing += AppWindow_Closing;
-        AppWindow.Changed += AppWindow_Changed;
         Closed += MainWindow_Closed;
 
         RootGrid.KeyDown += RootGrid_KeyDown;
@@ -86,8 +86,11 @@ public sealed partial class MainWindow : Window
             var area = DisplayArea.GetFromWindowId(AppWindow.Id, DisplayAreaFallback.Primary);
             var work = area.WorkArea;
 
-            var width = Math.Min(Math.Max(900, (int)Math.Round(work.Width * 0.84)), 2000);
-            var height = Math.Min(Math.Max(600, (int)Math.Round(work.Height * 0.86)), 1400);
+            var scale = WindowInterop.GetDpiScale(this);
+            var minWidth = (int)Math.Round(900 * scale);
+            var minHeight = (int)Math.Round(600 * scale);
+            var width = Math.Max(minWidth, Math.Min((int)Math.Round(1000 * scale) + 10, work.Width));
+            var height = Math.Min(Math.Max(minHeight, (int)Math.Round(work.Height * 0.86)), Math.Max(minHeight, 1400));
 
             AppWindow.Resize(new SizeInt32(width, height));
             AppWindow.Move(new PointInt32(
@@ -539,23 +542,6 @@ public sealed partial class MainWindow : Window
         _tray?.Dispose();
         _tray = null;
         Close();
-    }
-
-    private void AppWindow_Changed(AppWindow sender, AppWindowChangedEventArgs args)
-    {
-        if (!args.DidSizeChange)
-        {
-            return;
-        }
-
-        var scale = WindowInterop.GetDpiScale(this);
-        var minWidth = (int)Math.Round(900 * scale);
-        var minHeight = (int)Math.Round(600 * scale);
-        var size = sender.Size;
-        if (size.Width < minWidth || size.Height < minHeight)
-        {
-            sender.Resize(new SizeInt32(Math.Max(size.Width, minWidth), Math.Max(size.Height, minHeight)));
-        }
     }
 
     private void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)

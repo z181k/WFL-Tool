@@ -78,7 +78,7 @@ public sealed partial class AboutPage : Page, IAppPage
                 await DialogService.ShowAsync("系统要求",
                     "本应用只提供 x64 版本。对最新版本提供支持。\n\n" +
                     "由于从 Windows 11 开始，Microsoft 不再提供 x86 版本的 Windows，所以 x86 版本从 2025/10/17 起停止支持。不提供 arm 架构版本。\n\n" +
-                    "WinUI 版本要求 Windows 11，系统架构必须为 x64。\n\n" +
+                    "WinUI 版本要求 Windows 11，系统架构必须为 x64。屏幕最小尺寸为 1024x720。\n\n" +
                     "WinUI 3 版本需要 Windows App Runtime 2.x。", "确定");
                 break;
             case "contact":

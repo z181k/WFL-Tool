@@ -7,6 +7,7 @@
 ## 环境要求
 
 - WinUI 版本要求 Windows 11 x64
+- 屏幕最小尺寸：1024 x 720
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
 - Windows App Runtime **2.x**（2.4.0 或更高，2.6.4 已实测兼容）
 - WebView2 Runtime（“检查更新 / 开源地址 / 帮助”等内嵌网页需要）
