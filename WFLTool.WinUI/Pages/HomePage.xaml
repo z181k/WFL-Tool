@@ -109,9 +109,6 @@
                     </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
 
-                <TextBlock Text="© 2021-2026 董博涛. 保留所有权利.  ·  Apache-2.0 开源软件"
-                           FontSize="11" Foreground="{ThemeResource MutedTextBrush}"
-                           HorizontalAlignment="Center" Margin="0,8,0,0" />
             </StackPanel>
         </Grid>
     </ScrollViewer>

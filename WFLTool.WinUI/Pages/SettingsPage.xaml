@@ -115,8 +115,6 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock x:Name="VersionFooter" FontSize="11" Foreground="{ThemeResource MutedTextBrush}"
-                           HorizontalAlignment="Center" />
             </StackPanel>
         </Grid>
     </ScrollViewer>

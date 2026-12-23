@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Win32;
 using WFLTool.Core;
+using WFLTool.Windows;
 
 namespace WFLTool.Pages;
 
@@ -69,7 +70,6 @@ public sealed partial class SettingsPage : Page, IAppPage
             _ => 0,
         };
 
-        VersionFooter.Text = $"WFL Tool  v{ProductInfo.Version}  ·  Build {ProductInfo.Build}  ·  {ProductInfo.BetaDisplay}  ·  x64";
     }
 
     public void RefreshHomeStyleSelection()
@@ -158,14 +158,20 @@ public sealed partial class SettingsPage : Page, IAppPage
             return;
         }
 
-        if (OpenModeOptions.SelectedIndex == 1)
+        var newPageMode = OpenModeOptions.SelectedIndex == 1;
+        AppSettings.Set("LegacyMoreUI", newPageMode ? "True" : "5");
+
+        if (newPageMode &&
+            WindowRegistry.MainWindow is MainWindow main &&
+            main.Content is FrameworkElement mainRoot &&
+            mainRoot.XamlRoot == XamlRoot)
         {
-            AppSettings.Set("LegacyMoreUI", "True");
+            main.NavigateTo("home", showBack: false, pushHistory: false);
+            main.RefreshShellUi();
+            PageWindow.Open("settings");
+            return;
         }
-        else
-        {
-            AppSettings.Set("LegacyMoreUI", "5");
-        }
+
         (WindowRegistry.MainWindow as MainWindow)?.RefreshShellUi();
     }
 

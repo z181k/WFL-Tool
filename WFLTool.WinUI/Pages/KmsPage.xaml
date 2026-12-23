@@ -89,8 +89,6 @@
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="以上操作会调用 Windows 自带的 slmgr.vbs / slui.exe，可能需要管理员权限。"
-                           FontSize="11" Foreground="{ThemeResource MutedTextBrush}" />
             </StackPanel>
         </Grid>
     </ScrollViewer>
